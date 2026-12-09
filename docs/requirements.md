@@ -6,7 +6,7 @@
 **Status:** Draft
 
 ### 1.1 Project Description
-DevPlan is a web-based project management application designed for individual software developers. It enables users to 
+DevPlan is a project management application designed for individual software developers. It enables users to 
 manage multiple projects, while maintaining an overview on tasks, deadlines and progress of all projects. 
 
 Additionally, DevPlan allows users to manually link specific code references, such as code segments, files, branches, or
@@ -56,7 +56,7 @@ The following features are explicitly excluded from the initial version of DevPl
 - **Code Editor:** DevPlan will not include an integrated code editor or code viewer.
 - **Code Analysis:** No automatic detection, analysis, or mapping of code segments to development tasks.
 - **Team Management:** Features such as user roles, permissions, and team collaboration are not part of Version 1.0.
-- **Mobile Application:** The initial version will be developed as a web application without a dedicated mobile application.
+- **Mobile Application:** The initial version will be developed as a desktop application. Dedicated mobile applications are not included in Version 1.0.
 
 ## 3. Functional Requirements
 
@@ -110,4 +110,95 @@ These references allow users to quickly access the corresponding code locations,
 
 ## 4. Non-Functional Requirements
 
+### A. Platform Compatibility
+
+- NFR-001	DevPlan shall be provided as a standalone desktop application.
+- NFR-002	DevPlan v1.0 shall support Windows.
+- NFR-003	The application architecture shall allow future support for Linux and macOS.
+
+### B. Offline Availability
+
+- NFR-004	DevPlan shall be fully usable without an active internet connection.
+- NFR-005	All application data shall be stored locally on the user's device.
+- NFR-006	All persisted data shall remain available after restarting the application.
+
+### C. Data Integrity and Reliability
+
+- NFR-007	The application shall ensure data consistency when creating, updating or deleting records.
+- NFR-008	Database transactions shall prevent partially completed operations from leaving inconsistent data.
+- NFR-009	The application shall provide a mechanism to create and restore local database backups.
+
+### D. Usability
+
+- NFR-010	The user interface shall be intuitive and consistent.
+- NFR-011	Common operations shall require as few interaction steps as reasonably possible.
+- NFR-012	The application shall provide clear feedback when an operation succeeds or fails.
+
+### E. Performance
+
+- NFR-013	The application shall respond to common user interactions without noticeable delays under normal operating conditions.
+- NFR-014	The application shall support managing multiple projects with a large number of associated tasks without significant performance degradation.
+
+### F. Maintainability
+
+- NFR-015	The application shall use a modular architecture that separates presentation, business logic and data persistence.
+- NFR-016	The source code shall follow consistent naming conventions and coding standards.
+- NFR-017	Core business logic shall be covered by automated tests.
+
+### G. Usage Constraints
+
+- NFR-018 The application shall start without requiring user authentication.
+- NFR-019 The application shall operate as a single-user application on the local device.
+
+### H. Security
+
+- NFR-020 Access to application data shall be restricted to the operating system user account under which DevPlan is running.
+
 ## 5. Technical Constraints
+
+### A. Programming Languages
+
+- TC-001 The backend shall be implemented using Java 21.
+- TC-002 The frontend shall be implemented using TypeScript.
+- TC-003 HTML and CSS shall be used for the structure and styling of the frontend.
+- TC-004 Rust shall be used for the native desktop integration provided by Tauri.
+
+### B. Frontend Technologies
+
+- TC-005 React shall be used as the frontend framework.
+- TC-006 Tailwind CSS shall be used for frontend styling.
+- TC-007 React Router shall be used for frontend navigation.
+
+### C. Backend Technologies
+
+- TC-008 Spring Boot shall be used as the backend framework.
+- TC-009 Spring Web shall be used to implement the REST API.
+- TC-010 Spring Data JPA and Hibernate shall be used for database access and object-relational mapping.
+- TC-011 Flyway shall be used to manage database schema migrations.
+- TC-012 JUnit 5 shall be used for automated backend testing.
+- TC-013 Mockito shall be used for mocking dependencies during tests.
+
+### D. Database Technologies
+
+- TC-014 SQLite shall be used as the local relational database.
+- TC-015 The application shall not require a separate database server.
+- TC-016 Database access shall be handled by the Spring Boot backend.
+
+### E. Desktop Framework
+
+- TC-017 Tauri 2 shall be used to package DevPlan as a standalone desktop application.
+- TC-018 The React frontend shall be integrated into the Tauri desktop environment.
+- TC-019 The application shall initially be built and distributed for Windows.
+
+### F. Development Tools
+
+- TC-020 Git shall be used for version control.
+- TC-021 GitHub shall be used to host the project's remote repository.
+- TC-022 IntelliJ IDEA shall be used as the primary development environment.
+
+### G. Deployment and Runtime Environment
+
+- TC-023 The application shall be distributed as an installable desktop application.
+- TC-024 The frontend and backend shall be bundled with the desktop application.
+- TC-025 The backend shall run locally on the user's device.
+- TC-026 The application shall not require an active internet connection during normal operation.^^
